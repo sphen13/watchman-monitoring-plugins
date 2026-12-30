@@ -1,5 +1,9 @@
 #!/bin/bash
 
-launchctl unload -w launchctl unload -w /Library/LaunchDaemons/com.monitoringclient.check_folder_sizes.plist
-launchctl load -w launchctl unload -w /Library/LaunchDaemons/com.monitoringclient.check_folder_sizes.plist
+rm -f /Library/MonitoringClient/PluginSupport/_check_folder_sizes.sh
+xattr -d com.apple.quarantine /Library/MonitoringClient/PluginSupport/check-folder-sizes 2>/dev/null
+xattr -d com.apple.provenance /Library/MonitoringClient/PluginSupport/check-folder-sizes 2>/dev/null
+xattr -d com.apple.lastuseddate#PS /Library/MonitoringClient/PluginSupport/check-folder-sizes 2>/dev/null
+launchctl bootout system /Library/LaunchDaemons/com.monitoringclient.check_folder_sizes.plist 2>/dev/null
+launchctl bootstrap system /Library/LaunchDaemons/com.monitoringclient.check_folder_sizes.plist
 exit 0

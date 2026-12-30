@@ -16,7 +16,12 @@
 	<string>none</string>
 	<key>suppress_bundle_relocation</key>
 	<true/>
+  <key>signing_info</key>
+  <dict>
+    <key>identity</key>
+    <string>Developer ID Installer: Third Vantage LLC (KRAN5THZ9A)</string>
+  </dict>
 	<key>version</key>
-	<string>1.0.1</string>
+	<string>1.2</string>
 </dict>
 </plist>

@@ -1,0 +1,47 @@
+#!/bin/bash
+
+set -euo pipefail
+
+plugin_dir="$(cd "$(dirname "$0")" && pwd)"
+binary_name="check-folder-sizes"
+payload_binary="${plugin_dir}/payload/Library/MonitoringClient/PluginSupport/${binary_name}"
+build_dir="${plugin_dir}/swift/.build"
+arm64_scratch="${build_dir}/arm64-apple-macosx11.0"
+x86_64_scratch="${build_dir}/x86_64-apple-macosx10.15"
+arm64_binary="${arm64_scratch}/release/${binary_name}"
+x86_64_binary="${x86_64_scratch}/release/${binary_name}"
+
+swift build \
+	--package-path "${plugin_dir}/swift" \
+	--scratch-path "${arm64_scratch}" \
+	--triple arm64-apple-macosx11.0 \
+	-c release
+
+swift build \
+	--package-path "${plugin_dir}/swift" \
+	--scratch-path "${x86_64_scratch}" \
+	--triple x86_64-apple-macosx10.15 \
+	-c release
+
+lipo -create \
+	-output "${payload_binary}" \
+	"${arm64_binary}" \
+	"${x86_64_binary}"
+chmod 755 "${payload_binary}"
+xattr -d com.apple.quarantine "${payload_binary}" 2>/dev/null || true
+xattr -d com.apple.provenance "${payload_binary}" 2>/dev/null || true
+xattr -d com.apple.lastuseddate#PS "${payload_binary}" 2>/dev/null || true
+
+echo "Built universal payload binary:"
+lipo -info "${payload_binary}"
+
+if [ -n "${CODESIGN_IDENTITY:-}" ]; then
+	codesign --force --timestamp --options runtime --sign "${CODESIGN_IDENTITY}" "${payload_binary}"
+	xattr -d com.apple.quarantine "${payload_binary}" 2>/dev/null || true
+	xattr -d com.apple.provenance "${payload_binary}" 2>/dev/null || true
+	xattr -d com.apple.lastuseddate#PS "${payload_binary}" 2>/dev/null || true
+	codesign -dr - "${payload_binary}"
+else
+	echo "Built ${payload_binary}"
+	echo "Set CODESIGN_IDENTITY to sign the binary for PPPC deployment."
+fi

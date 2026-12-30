@@ -8,8 +8,7 @@
   <string>Background</string>
   <key>ProgramArguments</key>
   <array>
-    <string>sh</string>
-    <string>/Library/MonitoringClient/PluginSupport/_check_folder_sizes.sh</string>
+    <string>/Library/MonitoringClient/PluginSupport/check-folder-sizes</string>
   </array>
   <key>RunAtLoad</key>
   <true/>

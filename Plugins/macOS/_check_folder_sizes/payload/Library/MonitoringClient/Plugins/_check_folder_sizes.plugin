@@ -5,6 +5,10 @@
 # DATE:   2018-09-11
 
 # read prefpane settings & set defaults
+# v1:   2018-09-11
+# v1.2: 2026-07-09
+#				Move script to swift so we can sign and give full disk access
+
 pluginName="_check_folder_sizes"
 pluginSupport="/Library/MonitoringClient/PluginSupport"
 settings_plist="${pluginSupport}/${pluginName}_settings.plist"

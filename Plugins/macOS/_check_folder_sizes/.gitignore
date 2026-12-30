@@ -3,3 +3,8 @@
 
 # our build directory
 build/
+
+# generated SwiftPM and payload binary artifacts
+swift/.build/
+swift/.swiftpm/
+payload/Library/MonitoringClient/PluginSupport/check-folder-sizes
